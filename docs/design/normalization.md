@@ -25,7 +25,7 @@ Upon analysis, no tables have any repeating groups.
 6. Inspection (inspections.csv)
 
 #### Table Data Snapshot
-[Show 3-5 real rows]
+<img width="2961" height="200" alt="image" src="https://github.com/user-attachments/assets/9b3e0044-95bf-4baa-8f58-946d163e2d50" />
 
 ### II. First Normal Form (1NF)
 **Goal:** Remove any repeating groups and ensure all CSV files have atomic columns.
@@ -33,7 +33,7 @@ Upon analysis, no tables have any repeating groups.
 Since all tables have no repeating groups, they are in 1NF.
 
 #### Table Data Snapshot
-[Show 3-5 real rows]
+<img width="2715" height="222" alt="image" src="https://github.com/user-attachments/assets/245923d0-5baf-451d-8a55-f121abc2b5a8" />
 
 ### III. Second Normal Form (2NF)
 **Goal:** Identify any partial dependencies in your dataset and remove them to achieve 2NF.
@@ -63,17 +63,32 @@ Same case as the Staff table.
 * **Partial dependencies:** None that conflict with business rules.
 
 #### Table Data Snapshot
+<img width="1923" height="220" alt="image" src="https://github.com/user-attachments/assets/3d55ae23-9cd6-448a-88f0-4ecf9498e95f" />
+
 
 ### IV. Third Normal Form (3NF)
 **Goal:** Identify any transitive dependencies in your dataset and remove them to achieve 3NF.
 
+#### 1. Staff (staff_shifts.csv)
+* **Transitive dependencies:** None. No non-key columns depend on other non-key columns. 
 
-1. Staff (staff_shifts.csv)
-2. ATC (Derived from staff_shifts.csv)
-3. Equipment (airport_equipment.csv)
-4. Runway (Airport_Runways.csv)
-5. Maintenance (maintenance_logs.csv)
-6. Inspection (inspections.csv)
+#### 2. ATC (Derived from staff_shifts.csv)
+* Same case as the staff table
+
+#### 3. Equipment (airport_equipment.csv)
+* **Transitive dependencies:** None. There are no non-key columns that depend on other non-key columns. 
+
+#### 4. Runway (Airport_Runways.csv)
+* **Transitive dependencies:** None. No non-key columns depend on other non-key columns. 
+
+#### 5. Maintenance (maintenance_logs.csv)
+* **Transitive dependencies:** None. No non-key columns depend on other non-key columns. 
+
+#### 6. Inspection (inspections.csv)
+* **Transitive dependencies:** None. No non-key columns depend on other non-key columns.
+
+#### Table Data Snapshot
+<img width="2693" height="222" alt="image" src="https://github.com/user-attachments/assets/76d8c005-491a-4c4e-8178-4647c63f802f" />
 
 ## Field Mapping
 How the raw fields in the dataset map to a target table and column. 
