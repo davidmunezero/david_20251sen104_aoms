@@ -9,7 +9,71 @@
 6. Inspection
 
 ## Normalization Process
-UNF -> 1NF -> 2NF -> 3NF 
+
+### I. Unnormalized Form (UNF) 
+**Goal:** Identify any repeating groups in any of the CSV files—state which other CSV files may be past UNF.
+
+#### Tables In UNF
+Upon analysis, no tables have any repeating groups.
+
+#### Tables Past UNF
+1. Staff (staff_shifts.csv)
+2. ATC (Derived from staff_shifts.csv)
+3. Equipment (airport_equipment.csv)
+4. Runway (Airport_Runways.csv)
+5. Maintenance (maintenance_logs.csv)
+6. Inspection (inspections.csv)
+
+#### Table Data Snapshot
+[Show 3-5 real rows]
+
+### II. First Normal Form (1NF)
+**Goal:** Remove any repeating groups and ensure all CSV files have atomic columns.
+
+Since all tables have no repeating groups, they are in 1NF.
+
+#### Table Data Snapshot
+[Show 3-5 real rows]
+
+### III. Second Normal Form (2NF)
+**Goal:** Identify any partial dependencies in your dataset and remove them to achieve 2NF.
+
+#### 1. Staff (staff_shifts.csv)
+
+* **Primary Key:** col 0 (inferred to be staff_id)
+* **Partial dependencies:** None. All columns depend fully on the primary key
+
+#### 2. ATC (Derived from staff_shifts.csv)
+Same case as the Staff table.
+ 
+#### 3. Equipment (airport_equipment.csv)
+* **Primary Key:** assert_id
+* **Partial dependencies:** None. All columns depend fully on the primary key
+
+#### 4. Runway (Airport_Runways.csv)
+* **Primary Key:** objectid
+* **Partial dependencies:** None. All columns depend fully on the primary key.
+
+#### 5. Maintenance (maintenance_logs.csv)
+* **Primary Key:** Col 0 (inferred to be maintenance_id)
+* **Partial dependencies:** None. All columns depend fully on the primary key.
+
+#### 6. Inspection (inspections.csv)
+* **Primary Key:** (OperatorcontrolNumber, DifficultyDate, AircraftSerialnumber)
+* **Partial dependencies:** None that conflict with business rules.
+
+#### Table Data Snapshot
+
+### IV. Third Normal Form (3NF)
+**Goal:** Identify any transitive dependencies in your dataset and remove them to achieve 3NF.
+
+
+1. Staff (staff_shifts.csv)
+2. ATC (Derived from staff_shifts.csv)
+3. Equipment (airport_equipment.csv)
+4. Runway (Airport_Runways.csv)
+5. Maintenance (maintenance_logs.csv)
+6. Inspection (inspections.csv)
 
 ## Field Mapping
 How the raw fields in the dataset map to a target table and column. 
@@ -42,7 +106,7 @@ How the raw fields in the dataset map to a target table and column.
 | location | location | Direct mapping | No conversion |
 | status | status | Direct mapping | No conversion |
 | last_inspection | last_inspection | Direct mapping (derived attribute) | text to `DATE` |
-| next_due | N/A | Dropped because next inspection date depends on the maintenance schedule, which is not captured in the DB | N/A |
+| next_due | N/A | Dropped because next inspection date depends on the internal maintenance schedule, which is not captured in the DB | N/A |
 | details | details | Direct mapping | No conversion |
 | notes | N/A | Dropped due to redundancy (maintenance logs mention faults) | N/A |
 | technician | N/A | Dropped because it does not relate to equipment details | N/A |
@@ -86,6 +150,6 @@ How the raw fields in the dataset map to a target table and column.
 | SubmitterDesignator | inspector_org | Indirect mapping | No conversion |
 | DifficultyDate | inspection_date | Direct mapping | text to `DATE` |
 | AircraftSerialNumber | equipment_id | Direct mapping | text to `INT` |
-| NatureOfConditionA | result | Direct mapping | No conversion |
+| Discrepancy | result | Direct mapping | No conversion |
 
 **Note:** The rest of the raw fields in inspections.csv were dropped due to a mismatch with the intended inspection schema.
