@@ -92,7 +92,7 @@
  
 | Column | Data type | Null? | Constraint | Why / description |
 |---|---|---|---|---|
-| Inspector_ID | `INT` | No | NOT NULL | Identifier of the inspector who conducted the inspection. |
+| Inspector_Ide | `INT` | No | NOT NULL | Identifier of the inspector who conducted the inspection. |
 | Inspection_Date | `DATE` | No | NOT NULL | Date of inspection. |
 | Equipment_ID | `INT` | No | NOT NULL, FK → EQUIPMENT | References the equipment being inspected. |
 | Inspector_Org | `VARCHAR2(30)` | Yes | — | Identifier of the organization the inspector works for. |
@@ -101,3 +101,28 @@
 ## Constraint Statuses
 | Name | Type | Table | Status | Validated |
 |---|---|---|---|---|
+| pk_staff | PK | STAFF | ENABLED | Yes |
+| ck_staff_works_overtime | CHECK | STAFF | ENABLED | Yes |
+| fk_supervisee_supervisor | FK | STAFF | ENABLED | Yes |
+| ck_staff_shift | CHECK | STAFF | ENABLED | Yes |
+| pk_atc | PK | ATC | ENABLED | Yes |
+| fk_atc_staff | FK | ATC | ENABLED | Yes |
+| pk_manager | PK | MANAGER | ENABLED | Yes |
+| fk_manager_staff | FK | MANAGER | ENABLED | Yes |
+| pk_technician | PK | TECHNICIAN | ENABLED | Yes |
+| fk_technician_staff | FK | TECHNICIAN | ENABLED | Yes |
+| pk_runway | PK | RUNWAY | ENABLED | Yes |
+| uq_runway_identifier | UNIQUE | RUNWAY | ENABLED | Yes |
+| ck_runway_length | CHECK | RUNWAY | ENABLED | Yes |
+| ck_runway_width | CHECK | RUNWAY | ENABLED | Yes |
+| ck_runway_shape_length | CHECK | RUNWAY | ENABLED | Yes |
+| pk_maintenance | PK | MAINTENANCE | ENABLED | Yes |
+| ck_maintenance_priority | CHECK | MAINTENANCE | ENABLED | Yes |
+| ck_maintenance_is_completed | CHECK | MAINTENANCE | ENABLED | Yes |
+| fk_maintenance_equipment | FK | MAINTENANCE | ENABLED | Yes |
+| fk_maintenance_technician | FK | MAINTENANCE | ENABLED | Yes |
+| fk_maintenance_manager | FK | MAINTENANCE | ENABLED | Yes |
+| ck_maintenance_time | CHECK | MAINTENANCE | ENABLED | Yes |
+| pk_equipment | PK | EQUIPMENT | ENABLED | Yes |
+| fk_inspection_equipment | FK | INSPECTION | ENABLED | Yes |
+| pk_inspection | PK | INSPECTION | ENABLED | Yes |
