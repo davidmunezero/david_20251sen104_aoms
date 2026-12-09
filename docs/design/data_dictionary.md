@@ -66,7 +66,7 @@ CONSTRAINT chk_shift CHECK (Shift_Start < Shift_End)
 | End_Time | `DATE` | No | NOT NULL | End time of maintenance. |
 | Priority | `INT` | No | NOT NULL, CHECK BETWEEN 1 AND 5 | Priority level of maintenance performed. |
 | Fault_Type | `VARCHAR2(50)` | No | NOT NULL | Type of fault the equipment had before maintenance. |
-| Completed | `VARCHAR2(3)` | No | NOT NULL, CHECK IN ('Yes', 'No') | Boolean flag indicating whether maintenance fully repaired the fault. |
+| Is_completed | `VARCHAR2(3)` | No | NOT NULL, CHECK IN ('Yes', 'No') | Boolean flag indicating whether maintenance fully repaired the fault. |
 | Equipment_ID | `INT` | No | NOT NULL, FK → EQUIPMENT | References the equipment being maintained. |
 | Technician_ID | `INT` | No | NOT NULL, FK → TECHNICIAN | Identifies the staff member performing maintenance. |
 | Approved_By | `INT` | No | NOT NULL, FK → MANAGER | References the manager who approved the technician to perform maintenance. |
