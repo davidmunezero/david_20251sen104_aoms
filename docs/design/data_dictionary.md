@@ -18,15 +18,15 @@
 | Shift_End | `DATE` | Yes | — | Time staff member's shift ends. |
 | Supervisor_ID | `INT` | Yes | FK → STAFF | Number corresponding to the ID of a staff member who supervises the current staff member. |
 
-CONSTRAINT chk_shift CHECK (Shift_Start < Shift_End)
+**Table-Level Constraint:** CONSTRAINT ck_shift CHECK (Shift_Start < Shift_End)
 
 ## 2. ATC
 *Stores additional details about specialized staff who are air traffic controllers.*
  
 | Column | Data type | Null? | Constraint | Why / description |
 |---|---|---|---|---|
-| Control_ID | `INT` | No | PK, FK → STAFF | Unique identifier for ATC specialized staff, corresponding to the staff member's identity. |
-| Assigned_Space | `VARCHAR2(20)` | No | NOT NULL | The airspace the air traffic controller is assigned to work in. |
+| Controller_ID | `INT` | No | PK, FK → STAFF | Unique identifier for ATC specialized staff, corresponding to the staff member's identity. |
+| Assigned_Airspace | `VARCHAR2(20)` | No | NOT NULL | The airspace the air traffic controller is assigned to work in. |
 
 ## 3. MANAGER
 *Stores additional information and identification for managers who are staff members.*
@@ -71,7 +71,7 @@ CONSTRAINT chk_shift CHECK (Shift_Start < Shift_End)
 | Technician_ID | `INT` | No | NOT NULL, FK → TECHNICIAN | Identifies the staff member performing maintenance. |
 | Approved_By | `INT` | No | NOT NULL, FK → MANAGER | References the manager who approved the technician to perform maintenance. |
 
-CONSTRAINT chk_maint_time (Start_Time < End_Time)
+**Table-Level Constraint:** CONSTRAINT ck_maint_time (Start_Time < End_Time)
 
 ## 7. EQUIPMENT
 *Stores information about aircraft and ground-support equipment based at the airport.*
@@ -97,3 +97,7 @@ CONSTRAINT chk_maint_time (Start_Time < End_Time)
 | Equipment_ID | `INT` | No | NOT NULL, FK → EQUIPMENT | References the equipment being inspected. |
 | Inspector_Org | `VARCHAR2(30)` | Yes | — | Identifier of the organization the inspector works for. |
 | Result | `VARCHAR2(50)` | No | NOT NULL | Inspection result as recorded by the inspector. |
+
+## Constraint Statuses
+| Name | Type | Table | Status | Validated |
+|---|---|---|---|---|
