@@ -84,7 +84,6 @@
 | Location | `VARCHAR2(30)` | No | NOT NULL | Location of equipment within the airport. |
 | Status | `VARCHAR2(30)` | No | NOT NULL | Service condition of equipment. |
 | Last_Inspection | `DATE` | Yes | — | Date of the last inspection. |
-| Next_Inspection | `DATE` | Yes | — | Date of the next inspection. |
 | Details | `VARCHAR2(50)`| Yes | — | Additional equipment details. |
 
 ## 8. INSPECTION
@@ -146,3 +145,5 @@
 | `fk_maintenance_technician` | MAINTENANCE | TECHNICIAN | `NO ACTION` | Prevent removal of maintenance records associated with a technician for auditing purposes |
 | `fk_maintenance_manager` | MAINTENANCE | MANAGER | `NO ACTION` | Prevent removal of maintenance records associated with a manager for auditing purposes |
 | `fk_inspection_equipment` | INSPECTION | EQUIPMENT | `ON DELETE CASCADE` | Discard inspection records if equipment is no longer owned. |
+
+**Note:** Oracle does not support ON UPDATE referential action. My database prefers stable primary-key identities to avoid referential-integrity constraint violations. I will use surrogate keys which do not have any semantic meaning to uniquely identify each row. This surrogate key is not expected to change.
