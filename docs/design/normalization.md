@@ -154,9 +154,9 @@ How the raw fields in the dataset map to a target table and column.
 | Col 10 | N/A | Dropped due to ambiguity | N/A | 
 | Col 11 | N/A | Dropped due to ambiguity | N/A | 
 | Col 12 | approved_by | Inferred column name | text to `INT` | 
-| Col 12 | N/A | Dropped due to ambiguity | N/A | 
-| Col 13 | is_completed | Inferred column name | text to `BOOLEAN` | 
-| Col 14 | N/A | Dropped because all field values are empty | N/A | 
+| Col 13 | N/A | Dropped due to ambiguity | N/A | 
+| Col 14 | is_completed | Inferred column name | text to `BOOLEAN` | 
+| Col 15 | N/A | Dropped because all field values are empty | N/A | 
 
 ### Inspection
 | Raw Field | Target Column | Special Note | Type Conversion |
