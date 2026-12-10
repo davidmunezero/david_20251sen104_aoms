@@ -126,3 +126,23 @@
 | pk_equipment | PK | EQUIPMENT | ENABLED | Yes |
 | fk_inspection_equipment | FK | INSPECTION | ENABLED | Yes |
 | pk_inspection | PK | INSPECTION | ENABLED | Yes |
+
+## Referential Actions
+| Rule | Oracle support | What happens when the parent changes | When and why to apply it |
+|---|---|---|---|
+| **ON DELETE CASCADE** | Supported | When a parent record is deleted, the related child records are also deleted| Applicable when keeping orphan records does not make sense. |
+| **ON DELETE SET NULL** | Supported (FK column must be nullable) | When a parent record is deleted, the related child records' foreign keys are set to NULL | Applicable for keeping orphan records for auditing purposes. E.g., payment data made by clients |
+| **NO ACTION / RESTRICT** | NO ACTION is Oracle's default (no clause written). The RESTRICT keyword is not supported in Oracle; it exists in MySQL and PostgreSQL. | Prevents changing or deleting the parent record while the child records exist | Applicable for maintaining data integrity, e.g., avoid losing data |
+| **ON UPDATE CASCADE** | Not supported in Oracle (available in MySQL, PostgreSQL, SQL Server) | When the parent record is updated, the child record also reflects that change | To maintain data consistency |
+
+## Foreign Key Decisions 
+| Foreign key name | Child table | Parent table | Rule chosen | Why this rule |
+|---|---|---|---|---|
+| `fk_supervisee_supervisor` | STAFF | STAFF | `ON DELETE SET NULL` | Supervisees stay even if their supervisor leaves. |
+| `fk_atc_staff` | ATC | STAFF | `ON DELETE CASCADE` | An ATC IS-A STAFF. If they leave, it should be reflected in both tables. |
+| `fk_manager_staff` | MANAGER | STAFF | `ON DELETE CASCADE` | A manager IS-A STAFF. If they leave, it should be reflected in both tables. |
+| `fk_technician_staff` | TECHNICIAN | STAFF | `ON DELETE CASCADE` | A technician IS-A STAFF. If they leave, it should be reflected in both tables. |
+| `fk_maintenance_equipment` | MAINTENANCE | EQUIPMENT | `ON DELETE CASCADE` | Maintenance record should not exist without its associated equipment |
+| `fk_maintenance_technician` | MAINTENANCE | TECHNICIAN | `NO ACTION` | Prevent removal of maintenance records associated with a technician for auditing purposes |
+| `fk_maintenance_manager` | MAINTENANCE | MANAGER | `NO ACTION` | Prevent removal of maintenance records associated with a manager for auditing purposes |
+| `fk_inspection_equipment` | INSPECTION | EQUIPMENT | `ON DELETE CASCADE` | Discard inspection records if equipment is no longer owned. |
