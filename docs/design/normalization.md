@@ -106,7 +106,7 @@ How the raw fields in the dataset map to a target table and column.
 | Col 7 | terminal  | Inferred column name | No conversion |
 | Col 8 | gate  | Inferred column name | No conversion |
 | Col 9 | supervisor_id | Inferred column name | text to `INT` |
-| Col 10 | shift_hours  | Inferred column name | text to `NUMBER` |
+| Col 10 | N/A  | Did not make sense to keep | N/A |
 | Col 11 | works_overtime  | Inferred column name | text to `BOOLEAN` |
 | Col 12 | N/A | Dropped because it was empty | N/A |
 | Col 13 | N/A | Did not make sense to keep | N/A |
