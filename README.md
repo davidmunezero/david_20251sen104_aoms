@@ -91,7 +91,7 @@ Finding a complete, internally consistent airport dataset was difficult. Data wa
 A powerful addition to the project is integrating AI-assisted analysis and insight generation into the Power BI dashboard.
 
 ## Conclusion
-The ****Airport Operations Management System (AOMS)** delivers on the promise of a cost-free, easy-to-manage database solution for managing airport operations. 
+The **Airport Operations Management System (AOMS)** delivers on the promise of a cost-free, easy-to-manage database solution for managing airport operations. 
 
 ## References
 Airport Cooperative Research Program. (2015). *Alternative IT delivery methods and best practices for small airports*. The National Academies Press. https://doi.org/10.17226/22198
