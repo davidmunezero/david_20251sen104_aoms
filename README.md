@@ -8,7 +8,6 @@
 - **Instructor:** Tr. Eric Maniraguha
 - **Student:** Munezero David
 - **Student ID:** 20251SEN104
-- **Proposal deadline:** November 13, 2026
 
 ## Problem statement
 
